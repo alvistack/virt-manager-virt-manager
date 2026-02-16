@@ -1,0 +1,22 @@
+#!/usr/bin/make -f
+
+SHELL := /bin/bash
+
+override_dh_auto_configure:
+	dh_auto_configure \
+		-- \
+		-Dupdate-icon-cache=false \
+		-Dcompile-schemas=false \
+		-Dtests=disabled
+
+override_dh_auto_install:
+	dh_auto_install --destdir=debian/tmp
+	find debian/tmp/usr/share/virt-manager -type f -name '*.pyc' -exec rm -rf {} \;
+	fdupes -qnrps debian/tmp/usr/share/virt-manager
+
+override_dh_auto_test:
+
+override_dh_auto_clean:
+
+%:
+	dh $@ --buildsystem=meson --with python3
